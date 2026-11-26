@@ -1,0 +1,13 @@
+services:
+  db:
+    image: paradedb/paradedb:0.27.1-pg18   # pinned: pg_search 0.27.1, Postgres 18.7
+    environment:
+      POSTGRES_USER: truthgate
+      POSTGRES_PASSWORD: truthgate
+      POSTGRES_DB: truthgate
+    ports:
+      - "5433:5432"   # host 5433: a local Postgres already uses 5432
+    volumes:
+      - pgdata:/var/lib/postgresql   # Postgres 18+ images expect this path
+volumes:
+  pgdata:

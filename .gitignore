@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Source documents (may be private; remove these lines to commit a public set)
+data/raw/*
+!data/raw/.gitkeep
+
+# Eval run outputs
+eval/results/*
+!eval/results/.gitkeep
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

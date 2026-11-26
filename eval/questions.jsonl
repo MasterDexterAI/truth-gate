@@ -1,0 +1,4 @@
+{"id": "q001", "question": "REPLACE: paraphrased question about your documents", "answerable": true, "expected_document_id": "your-doc-slug", "must_contain": "exact short string from the correct passage", "type": "paraphrase"}
+{"id": "q002", "question": "REPLACE: question with an exact code or clause number", "answerable": true, "expected_document_id": "your-doc-slug", "must_contain": "E-4031", "type": "exact_term"}
+{"id": "q003", "question": "REPLACE: topic is in the documents, the specific fact is not", "answerable": false, "note": "why it is unanswerable", "type": "near_miss"}
+{"id": "q004", "question": "Who won the 2022 football world cup?", "answerable": false, "type": "off_topic"}
