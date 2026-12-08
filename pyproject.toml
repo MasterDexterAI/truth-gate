@@ -5,6 +5,8 @@ description = "Grounded question answering over a fixed document set: hybrid ret
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "fastapi>=0.165.1",
+    "instructor>=1.18.0",
     "openai>=3.60.0",
     "pgvector>=0.5.1",
     "psycopg[binary,pool]>=3.3.9",
@@ -12,9 +14,11 @@ dependencies = [
     "pydantic-settings>=2.16.3",
     "python-dotenv>=1.2.4",
     "rich>=15.0.0",
+    "sentence-transformers>=6.3.0",
     "tiktoken>=0.14.0",
     "typer>=0.29.3",
     "unstructured[html,md,pdf]>=0.27.38",
+    "uvicorn>=0.55.0",
 ]
 
 [build-system]

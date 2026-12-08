@@ -19,11 +19,17 @@ class Settings(BaseSettings):
     openai_api_key: str | None = None
     anthropic_api_key: str | None = None
 
-    embedding_model: str = "text-embedding-3-small"
-    embedding_dim: int = 1536
-    llm_model: str = Field(..., description='e.g. "openai/<model>" or "anthropic/<model>"')
-    reranker_model: str = "BAAI/bge-reranker-v2-m3"
+    # All models run locally and are free: sentence-transformers for embeddings and
+    # reranking, Ollama for generation.
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    embedding_dim: int = 384
+    embedding_query_prefix: str = ""  # bge models expect an instruction prefix on queries
+    embedding_batch_size: int = 32
+    llm_model: str = Field(..., description='e.g. "ollama/llama3.1:8b"')
+    ollama_base_url: str = "http://localhost:11434/v1"
+    reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
+    pdf_strategy: Literal["fast", "hi_res"] = "hi_res"  # hi_res keeps tables as tables
     chunk_strategy: Strategy = "parent_child"
     hybrid_top_k: int = 50
     rrf_k: int = 60
